@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Cá Nhân — Giáng Sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pacifico&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --glass-bg: rgba(15, 22, 36, 0.72);
+      --glass-card: rgba(19, 28, 45, 0.68);
+      --glass-hover: rgba(31, 45, 70, 0.82);
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --xmas-red: #ef4444;
+      --xmas-green: #22c55e;
+      --xmas-gold: #fbbf24;
+      --xmas-ice: #bae6fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: #090e17;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Hình nền toàn màn hình */
+    .bg-wallpaper {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.45) contrast(1.05) blur(1.5px);
+      transform: scale(1.03);
+      z-index: -3;
+    }
+
+    /* Ánh sáng Giáng sinh phủ nền */
+    .xmas-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(239, 68, 68, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(34, 197, 94, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.14), transparent 48%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Tuyết rơi */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Đường sáng chạy quanh khối (animated border sweep) */
+    .sweep-border {
+      position: relative;
+      background: var(--glass-card);
+      border-radius: 15px;
+      z-index: 1;
+    }
+
+    .sweep-border::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(from var(--angle),
+          transparent 15%,
+          rgba(251, 191, 36, 0.9) 35%,
+          rgba(239, 68, 68, 0.85) 55%,
+          rgba(186, 230, 253, 0.9) 75%,
+          transparent 92%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinAngle 4.5s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes spinAngle {
+      to {
+        --angle: 360deg;
+      }
+    }
+
+    /* Hiệu ứng glowing cho 5 khối chính trang cá nhân */
+    .glow-block-1 {
+      /* Khối 1: Avatar nổi bật */
+      box-shadow:
+        0 0 22px rgba(251, 191, 36, 0.42),
+        0 0 42px rgba(239, 68, 68, 0.22);
+      animation: pulseAvatarGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseAvatarGlow {
+      0% {
+        box-shadow:
+          0 0 18px rgba(251, 191, 36, 0.35),
+          0 0 34px rgba(186, 230, 253, 0.18);
+      }
+
+      100% {
+        box-shadow:
+          0 0 28px rgba(251, 191, 36, 0.62),
+          0 0 48px rgba(239, 68, 68, 0.32);
+      }
+    }
+
+    .glow-block-2 {
+      /* Khối 2: Tên hiển thị */
+      text-shadow:
+        0 0 14px rgba(251, 191, 36, 0.45),
+        0 0 28px rgba(254, 240, 138, 0.25),
+        0 3px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .glow-block-3 {
+      /* Khối 3: Hàng nút mạng xã hội */
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(15, 22, 36, 0.52);
+      box-shadow: 0 0 20px rgba(186, 230, 253, 0.18);
+    }
+
+    .glow-block-4 {
+      /* Khối 4: Câu quote */
+      box-shadow:
+        0 0 22px rgba(251, 191, 36, 0.18),
+        0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .glow-block-5 {
+      /* Khối 5: Khối KHÁM PHÁ */
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(14, 21, 34, 0.56);
+      box-shadow:
+        0 0 24px rgba(34, 197, 94, 0.16),
+        0 0 36px rgba(251, 191, 36, 0.14);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Đèn Giáng sinh trên banner */
+    .xmas-lights {
+      position: absolute;
+      top: 6px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 8px;
+      height: 11px;
+      border-radius: 50%;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb:nth-child(3n+1) {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .bulb:nth-child(3n+2) {
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+      animation-delay: 0.4s;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation-delay: 0.8s;
+    }
+
+    @keyframes twinkle {
+      0% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+
+    .profile-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .banner {
+      width: 100%;
+      height: 148px;
+      border-radius: 18px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(254, 240, 138, 0.25);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(9, 14, 23, 0.15) 20%, rgba(9, 14, 23, 0.88));
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      margin: -49px auto 10px;
+      border-radius: 50%;
+      z-index: 4;
+    }
+
+    .xmas-hat {
+      position: absolute;
+      top: -18px;
+      right: -8px;
+      font-size: 1.7rem;
+      transform: rotate(18deg);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(254, 240, 138, 0.65);
+      background: #172236;
+      display: block;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 3px solid #101622;
+      z-index: 2;
+    }
+
+    .display-name {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.85rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #fffbeb;
+    }
+
+    .sub-name {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--xmas-ice);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .views-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--glass-hover);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .quote-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid rgba(254, 240, 138, 0.2);
+      backdrop-filter: blur(12px);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--xmas-gold);
+      font-weight: 600;
+      padding-left: 2px;
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: 0.2s ease;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .link-card:hover {
+      background: var(--glass-hover);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--xmas-gold);
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .skills-drawer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .skills-drawer.open {
+      display: flex;
+    }
+
+    .skill-tag {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+    }
+
+    .activity-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--xmas-ice);
+    }
+
+    .activity-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .timer-text {
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .equalizer span {
+      width: 2.5px;
+      background: var(--xmas-gold);
+      border-radius: 2px;
+      animation: eq 0.9s infinite ease-in-out;
+    }
+
+    .equalizer span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .equalizer span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes eq {
+
+      0%,
+      100% {
+        height: 4px;
+      }
+
+      50% {
+        height: 12px;
+      }
+    }
+
+    .mood-pill {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: var(--glass-card);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      backdrop-filter: blur(12px);
+      font-size: 0.78rem;
+      color: #f8fafc;
+    }
+
+    .platform-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .platform-card:hover {
+      background: var(--glass-hover);
+    }
+
+    .mini-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .platform-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .tag-discord {
+      background: rgba(88, 101, 242, 0.25);
+      color: #a5b4fc;
+      border: 1px solid rgba(88, 101, 242, 0.45);
+    }
+
+    .tag-youtube {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .tag-tiktok {
+      background: rgba(236, 72, 153, 0.25);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.45);
+    }
+
+    .music-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .music-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--xmas-gold);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 4px 2px 0;
+    }
+
+    .location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal danh sách nhạc */
+    .playlist-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .playlist-modal.open {
+      display: flex;
+    }
+
+    .playlist-sheet {
+      width: 100%;
+      max-width: 390px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: rgba(16, 22, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .now-playing-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .track-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .track-cover {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    /* Màn hình chào mở nhạc */
+    .enter-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 100;
+      cursor: pointer;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .enter-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .enter-text {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fffbeb;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 16px rgba(251, 191, 36, 0.7), 0 0 28px rgba(186, 230, 253, 0.45);
+      animation: pulseEnter 1.8s infinite alternate ease-in-out;
+    }
+
+    .enter-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes pulseEnter {
+      0% {
+        opacity: 0.65;
+        transform: scale(0.98);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    /* Modal QR Donate */
+    .qr-image {
+      width: 220px;
+      height: 220px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 8px;
+      margin: 4px auto;
+      display: block;
+      object-fit: contain;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);
+    }
+
+    .bank-info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  /*<!-- MÀN HÌNH CHÀO CLICK ĐỂ VÀO BIO -->*/
+  <div class="enter-screen" id="enterScreen">
+    <div class="enter-text">❄️ Chạm vào màn hình để mở Bio...</div>
+  </div>
+
+  <div class="bg-wallpaper" id="bgWallpaper"></div>
+  <div class="xmas-glow"></div>
+  <canvas id="snowCanvas"></canvas>
+
+
+  <main class="container">
+    <!-- ĐẦU TRANG: KHỐI 1 (AVATAR GLOW) + KHỐI 2 (TÊN GLOW) + KHỐI 3 (SOCIAL GLOW) -->
+    <section class="profile-header">
+      <div class="banner" id="bannerImg">
+        <div class="xmas-lights" aria-hidden="true">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+      </div>
+
+      <div class="avatar-wrap glow-block-1">
+        <span class="xmas-hat" aria-hidden="true">🎅</span>
+        <img class="avatar" id="avatarImg" src="" alt="Avatar">
+        <span class="status-dot" id="discordStatusDot" title="Trạng thái"></span>
+      </div>
+
+      <h1 class="display-name glow-block-2" id="displayName"></h1>
+      <div class="sub-name" id="subName"></div>
+      <div class="views-badge">
+        <i data-lucide="eye" style="width:14px;height:14px;"></i>
+        <span id="viewCount">0 lượt truy cập</span>
+      </div>
+
+      <div class="social-row glow-block-3" id="socialRow"></div>
+    </section>
+
+    <!-- KHỐI 4: CÂU TRÍCH DẪN GLOW + VIỀN SÁNG CHẠY -->
+    <section class="quote-box glow-block-4 sweep-border">
+      <i data-lucide="snowflake" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;color:#bae6fd;"></i>
+      <p id="quoteText"></p>
+    </section>
+
+    <!-- KHỐI 5: KHÁM PHÁ GLOW -->
+    <section class="glow-block-5">
+      <div class="section-label" style="margin-bottom:10px;">
+        <i data-lucide="gift" style="width:13px;height:13px;"></i>
+        <span>KHÁM PHÁ</span>
+      </div>
+      <div id="customLinksContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
+    <!-- THẺ KỸ NĂNG -->
+    <div class="glass-card sweep-border" id="skillsCard" style="cursor:pointer;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="card-left">
+          <div class="icon-box"><i data-lucide="sparkles" style="width:18px;height:18px;"></i></div>
+          <div>
+            <div class="card-title">Kỹ năng</div>
+            <div class="card-sub" id="skillsSubtitle">Danh sách kỹ năng cá nhân</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge-pill" id="skillsCount">0</span>
+          <i data-lucide="chevron-right" id="skillsChevron"
+            style="width:16px;height:16px;color:var(--text-muted);transition:0.2s;"></i>
+        </div>
+      </div>
+      <div class="skills-drawer" id="skillsDrawer"></div>
+    </div>
+
+    <!-- HOẠT ĐỘNG THỜI GIAN THỰC -->
+    <div id="activitiesContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+    <!-- TÂM TRẠNG -->
+    <div class="mood-pill" id="moodBox"></div>
+
+    <!-- THẺ MẠNG XÃ HỘI CHI TIẾT -->
+    <div id="platformCardsContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+    <!-- TRÌNH PHÁT NHẠC -->
+    <div class="glass-card music-card sweep-border" id="musicPlayerCard" title="Bấm để xem danh sách bài tiếp theo">
+      <div class="music-top">
+        <div class="card-left">
+          <div class="icon-box"><i data-lucide="music" style="width:20px;height:20px;"></i></div>
+          <div style="min-width:0;">
+            <div class="activity-label">ĐANG PHÁT</div>
+            <div class="card-title" id="songTitle">Tên bài hát</div>
+            <div class="card-sub" id="songArtist">Nghệ sĩ</div>
+          </div>
+        </div>
+        <div class="music-controls">
+          <button class="ctrl-btn" id="muteBtn" title="Tắt/Bật tiếng"><i data-lucide="volume-2"
+              style="width:15px;height:15px;"></i></button>
+          <button class="ctrl-btn" id="playPauseBtn" title="Phát/Tạm dừng"><i data-lucide="play"
+              style="width:15px;height:15px;"></i></button>
+        </div>
+      </div>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <audio id="audioPlayer"></audio>
+    </div>
+
+    <!-- CUỐI TRANG -->
+    <footer class="footer">
+      <div class="location">
+        <i data-lucide="map-pin" style="width:14px;height:14px;"></i>
+        <span id="locationText">Việt Nam</span>
+      </div>
+      <div class="footer-actions">
+        <button class="ctrl-btn" id="snowToggleBtn" title="Bật/Tắt tuyết rơi" style="width:30px;height:30px;">
+          <i data-lucide="snowflake" style="width:14px;height:14px;"></i>
+        </button>
+        <button class="ctrl-btn" id="shareBtn" title="Sao chép link Bio" style="width:30px;height:30px;">
+          <i data-lucide="share-2" style="width:14px;height:14px;"></i>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL DANH SÁCH NHẠC -->
+  <div class="playlist-modal" id="playlistModal" aria-hidden="true">
+    <div class="playlist-sheet sweep-border" onclick="event.stopPropagation()">
+      <div class="playlist-header">
+        <div class="card-left">
+          <div class="icon-box"><i data-lucide="list-music" style="width:18px;height:18px;"></i></div>
+          <div>
+            <div class="card-title">Nhạc của bạn</div>
+            <div class="card-sub" id="playlistCountText">0 bài hát</div>
+          </div>
+        </div>
+        <button class="ctrl-btn" id="closePlaylistBtn" title="Đóng">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <div class="now-playing-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div class="card-left">
+            <img class="track-cover" id="modalCover" src="" alt="Cover">
+            <div style="min-width:0;">
+              <div class="activity-label">ĐANG PHÁT</div>
+              <div class="card-title" id="modalSongTitle">Tên bài hát</div>
+              <div class="card-sub" id="modalSongArtist">Nghệ sĩ</div>
+            </div>
+          </div>
+          <button class="ctrl-btn" id="modalPlayPauseBtn" title="Phát/Tạm dừng">
+            <i data-lucide="play" style="width:15px;height:15px;"></i>
+          </button>
+        </div>
+        <div class="progress-bar" id="modalProgressBar">
+          <div class="progress-fill" id="modalProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:0;">
+        <i data-lucide="list-end" style="width:13px;height:13px;"></i>
+        <span>Tiếp theo</span>
+        <span id="nextCountBadge" style="margin-left:auto;color:var(--text-muted);">0</span>
+      </div>
+      <div id="upcomingTracksList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+  <!-- MODAL MÃ QR DONATE -->
+  <div class="playlist-modal" id="donateModal" aria-hidden="true">
+    <div class="playlist-sheet sweep-border" style="max-width:340px;text-align:center;"
+      onclick="event.stopPropagation()">
+      <div class="playlist-header">
+        <div class="card-left" style="text-align:left;">
+          <div class="icon-box"><i data-lucide="qr-code" style="width:18px;height:18px;"></i></div>
+          <div>
+            <div class="card-title" id="donateModalTitle">Ủng hộ mình</div>
+            <div class="card-sub" id="donateModalSub">Quét mã QR bên dưới</div>
+          </div>
+        </div>
+        <button class="ctrl-btn" id="closeDonateBtn" title="Đóng">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <img class="qr-image" id="donateQrImg" src="" alt="Mã QR Donate">
+
+      <div class="bank-info-box" id="bankInfoBox">
+        <div style="text-align:left;min-width:0;">
+          <div class="activity-label" id="donateBankName">NGÂN HÀNG</div>
+          <div class="card-title" id="donateAccountNumber">0123456789</div>
+          <div class="card-sub" id="donateAccountOwner">NGUYEN VAN A</div>
+        </div>
+        <button class="ctrl-btn" id="copyBankBtn" title="Sao chép số tài khoản">
+          <i data-lucide="copy" style="width:15px;height:15px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BIO_CONFIG = {
+      pageTitle: "Gia Hưng — Bio Giáng Sinh",
+      displayName: "Gia Hưng",
+      subName: "CON CÁ ĐI HỌC • MERRY CHRISTMAS",
+      location: "TP. Hồ Chí Minh, Việt Nam",
+      snowEnabled: true,
+
+      wallpaperUrl: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1200&q=80",
+      bannerUrl: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1000&q=80",
+      avatarUrl: "avt.jpg",
+
+      quote: "Em đã thắng rồi, nhưng anh chưa bao giờ thua",
+      mood: "🎄 Chúc mọi người mùa Giáng sinh ấm áp & nhiều năng lượng!",
+
+      discordUserId: "",
+
+      socialIcons: [
+        { icon: "play-square", url: "https://www.youtube.com/@ConC%C3%A1%C4%90iH%E1%BB%8Dc", title: "YouTube" },
+        { icon: "gamepad-2", url: "https://discord.com", title: "Discord" },
+        { icon: "camera", url: "https://www.instagram.com/hng.nbg/", title: "Instagram" },
+        { icon: "share-2", url: "https://www.facebook.com/profile.php?id=61587378796725&locale=vi_VN", title: "Facebook" },
+        { icon: "mail", url: "https://mail.google.com/mail/?view=cm&fs=1&to=nguyenkimngocnbgh@gmail.com", title: "Email" }
+      ],
+
+      donateInfo: {
+        title: "Ủng hộ ly cà phê",
+        subtitle: "Cảm ơn bạn đã tiếp thêm năng lượng!",
+        qrImageUrl: "qr.png", // Đặt file ảnh QR vào cùng thư mục hoặc dán link ảnh QR
+        bankName: "TPBank",
+        accountNumber: "17476866666",
+        accountOwner: "NGUYEN BUI GIA HUNG"
+      },
+
+      exploreLinks: [
+        { icon: "coffee", title: "DONATE", subtitle: "Ủng hộ mình một ly cà phê mùa đông.", isDonate: true },
+        { icon: "folder-kanban", title: "Dự án cá nhân", subtitle: "Xem các sản phẩm mình đã làm", url: "#" }
+      ],
+
+      skills: [
+        "C# / Unity", "Python", "HTML / CSS / JS",
+        "Video Editing", "Problem Solving", "Vietnamese"
+      ],
+
+      fallbackActivities: [
+        {
+          label: "ĐANG HỌC",
+          title: "12",
+          subtitle: "Năm Sau Đổi Thành HCMUS",
+          time: "ACTIVE",
+          icon: "layers"
+        },
+        {
+          label: "Seson",
+          title: "Mùa Đông Đến Bình Yên",
+          subtitle: "Cho Anh Những Giấc Mơ",
+          time: "Winter",
+          icon: "coffee"
+        }
+      ],
+
+      platformCards: [
+        {
+          platform: "DISCORD",
+          tagClass: "tag-discord",
+          name: "ForgetForever",
+          handle: "@forgetforever0403 • Click để copy",
+          avatar: "disavt.png",
+          copyText: "forgetforever0403",
+          icon: "copy"
+        },
+        {
+          platform: "YOUTUBE",
+          tagClass: "tag-youtube",
+          name: "Kênh YouTube",
+          handle: "@ConCáĐiHọc • 0,006 N người đăng ký",
+          avatar: "ytbavt.png",
+          url: "https://www.youtube.com/@ConC%C3%A1%C4%90iH%E1%BB%8Dc",
+          icon: "play-square"
+        },
+        {
+          platform: "TIKTOK",
+          tagClass: "tag-tiktok",
+          name: "TikTok",
+          handle: "@nguynhng3669",
+          avatar: "tikavt.png",
+          url: "https://www.tiktok.com/@nguynhng3669?lang=vi-VN",
+          icon: "music-2"
+        }
+      ],
+
+      playlist: [
+        {
+          title: "Chẳng Giống Giáng Sinh",
+          artist: "Lu & Willistic & datfitzx",
+          cover: "nhacavt.png",
+          audioUrl: "giangsinh.mp3"
+        },
+        {
+          title: "Chrismas Is Coming",
+          artist: "Đức",
+          cover: "nhacavt.png",
+          audioUrl: "giangsinh2.mp3"
+        },
+        {
+          title: "Anh Muốn Nhìn Thấy Em",
+          artist: "Dangrangto",
+          cover: "nhacavt.png",
+          audioUrl: "anhmuonnhinthayem.mp3"
+        },
+        {
+          title: "Simp Gái 808",
+          artist: "LowG",
+          cover: "nhacavt.png",
+          audioUrl: "simpgai.mp3"
+        }
+      ]
+    };
+
+    document.title = BIO_CONFIG.pageTitle;
+    document.getElementById("bgWallpaper").style.backgroundImage = `url('${BIO_CONFIG.wallpaperUrl}')`;
+    document.getElementById("bannerImg").style.backgroundImage = `url('${BIO_CONFIG.bannerUrl}')`;
+    document.getElementById("avatarImg").src = BIO_CONFIG.avatarUrl;
+    document.getElementById("displayName").textContent = BIO_CONFIG.displayName;
+    document.getElementById("subName").textContent = BIO_CONFIG.subName;
+    document.getElementById("quoteText").textContent = BIO_CONFIG.quote;
+    document.getElementById("moodBox").textContent = BIO_CONFIG.mood;
+    document.getElementById("locationText").textContent = BIO_CONFIG.location;
+
+    const views = (parseInt(localStorage.getItem("bio_views") || "0", 10) + 1);
+    localStorage.setItem("bio_views", views);
+    document.getElementById("viewCount").textContent = `${views.toLocaleString("vi-VN")} lượt truy cập`;
+
+    const socialRow = document.getElementById("socialRow");
+    BIO_CONFIG.socialIcons.forEach(item => {
+      const a = document.createElement("a");
+      a.className = "social-btn";
+      a.href = item.url;
+      a.target = "_blank";
+      a.title = item.title;
+      a.innerHTML = `<i data-lucide="${item.icon}" style="width:17px;height:17px;"></i>`;
+      socialRow.appendChild(a);
+    });
+
+    const customLinks = document.getElementById("customLinksContainer");
+    const donateModal = document.getElementById("donateModal");
+
+    BIO_CONFIG.exploreLinks.forEach(item => {
+      const el = document.createElement(item.isDonate ? "div" : "a");
+      el.className = "glass-card link-card sweep-border";
+      if (!item.isDonate) {
+        el.href = item.url;
+        el.target = "_blank";
+      } else {
+        el.addEventListener("click", () => {
+          const info = BIO_CONFIG.donateInfo;
+          document.getElementById("donateModalTitle").textContent = info.title;
+          document.getElementById("donateModalSub").textContent = info.subtitle;
+          document.getElementById("donateQrImg").src = info.qrImageUrl;
+          document.getElementById("donateBankName").textContent = info.bankName;
+          document.getElementById("donateAccountNumber").textContent = info.accountNumber;
+          document.getElementById("donateAccountOwner").textContent = info.accountOwner;
+          donateModal.classList.add("open");
+          donateModal.setAttribute("aria-hidden", "false");
+        });
+      }
+      el.innerHTML = `
+        <div class="card-left">
+          <div class="icon-box"><i data-lucide="${item.icon}" style="width:18px;height:18px;"></i></div>
+          <div>
+            <div class="card-title">${item.title}</div>
+            <div class="card-sub">${item.subtitle}</div>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" style="width:16px;height:16px;color:var(--text-muted);"></i>
+      `;
+      customLinks.appendChild(el);
+    });
+
+    document.getElementById("closeDonateBtn").addEventListener("click", () => {
+      donateModal.classList.remove("open");
+      donateModal.setAttribute("aria-hidden", "true");
+    });
+
+    donateModal.addEventListener("click", () => {
+      donateModal.classList.remove("open");
+      donateModal.setAttribute("aria-hidden", "true");
+    });
+
+    document.getElementById("copyBankBtn").addEventListener("click", () => {
+      const stk = BIO_CONFIG.donateInfo.accountNumber;
+      navigator.clipboard.writeText(stk);
+      alert("Đã sao chép số tài khoản: " + stk);
+    });
+
+    const skillsDrawer = document.getElementById("skillsDrawer");
+    document.getElementById("skillsCount").textContent = BIO_CONFIG.skills.length;
+    document.getElementById("skillsSubtitle").textContent = `${BIO_CONFIG.skills.length} kỹ năng • Bấm để xem chi tiết`;
+    BIO_CONFIG.skills.forEach(skill => {
+      const span = document.createElement("span");
+      span.className = "skill-tag";
+      span.textContent = skill;
+      skillsDrawer.appendChild(span);
+    });
+
+    document.getElementById("skillsCard").addEventListener("click", () => {
+      const isOpen = skillsDrawer.classList.toggle("open");
+      document.getElementById("skillsChevron").style.transform = isOpen ? "rotate(90deg)" : "rotate(0deg)";
+    });
+
+    function renderActivities(list) {
+      const container = document.getElementById("activitiesContainer");
+      container.innerHTML = "";
+      list.forEach(act => {
+        const div = document.createElement("div");
+        div.className = "glass-card sweep-border";
+        div.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;";
+        div.innerHTML = `
+          <div class="card-left">
+            <div class="icon-box"><i data-lucide="${act.icon || 'activity'}" style="width:18px;height:18px;"></i></div>
+            <div style="min-width:0;">
+              <div class="activity-label">${act.label}</div>
+              <div class="card-title">${act.title}</div>
+              <div class="card-sub">${act.subtitle}</div>
+            </div>
+          </div>
+          <div class="activity-right">
+            <span class="timer-text">${act.time}</span>
+            <div class="equalizer"><span></span><span></span><span></span></div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+    renderActivities(BIO_CONFIG.fallbackActivities);
+
+    if (BIO_CONFIG.discordUserId) {
+      fetch(`https://api.lanyard.rest/v1/users/${BIO_CONFIG.discordUserId}`)
+        .then(res => res.json())
+        .then(({ success, data }) => {
+          if (!success || !data) return;
+          const colors = { online: "#22c55e", idle: "#eab308", dnd: "#ef4444", offline: "#6b7280" };
+          document.getElementById("discordStatusDot").style.background = colors[data.discord_status] || "#6b7280";
+
+          const liveActs = [];
+          if (data.listening_to_spotify && data.spotify) {
+            liveActs.push({
+              label: "ĐANG NGHE SPOTIFY",
+              title: data.spotify.song,
+              subtitle: data.spotify.artist,
+              time: "LIVE",
+              icon: "headphones"
+            });
+          }
+          (data.activities || []).forEach(a => {
+            if (a.type === 0) {
+              liveActs.push({
+                label: "ĐANG CHƠI",
+                title: a.name,
+                subtitle: a.details || a.state || "Đang hoạt động",
+                time: "LIVE",
+                icon: "gamepad-2"
+              });
+            }
+          });
+          if (liveActs.length > 0) renderActivities(liveActs);
+        })
+        .catch(() => { });
+    }
+
+    const platformContainer = document.getElementById("platformCardsContainer");
+    BIO_CONFIG.platformCards.forEach(p => {
+      const el = document.createElement(p.url ? "a" : "div");
+      el.className = "glass-card platform-card sweep-border";
+      if (p.url) {
+        el.href = p.url;
+        el.target = "_blank";
+      } else if (p.copyText) {
+        el.style.cursor = "pointer";
+        el.addEventListener("click", () => {
+          navigator.clipboard.writeText(p.copyText);
+          alert("Đã sao chép: " + p.copyText);
+        });
+      }
+      el.innerHTML = `
+        <div class="card-left">
+          <img class="mini-avatar" src="${p.avatar}" alt="${p.platform}">
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:7px;">
+              <span class="card-title">${p.name}</span>
+              <span class="platform-tag ${p.tagClass}">${p.platform}</span>
+            </div>
+            <div class="card-sub">${p.handle}</div>
+          </div>
+        </div>
+        <div class="icon-box" style="width:34px;height:34px;">
+          <i data-lucide="${p.icon}" style="width:16px;height:16px;"></i>
+        </div>
+      `;
+      platformContainer.appendChild(el);
+    });
+
+    // Playlist & Modal
+    let currentTrackIndex = 0;
+    const playlist = BIO_CONFIG.playlist || [];
+    const audio = document.getElementById("audioPlayer");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const modalPlayPauseBtn = document.getElementById("modalPlayPauseBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const progressFill = document.getElementById("progressFill");
+    const modalProgressFill = document.getElementById("modalProgressFill");
+    const progressBar = document.getElementById("progressBar");
+    const modalProgressBar = document.getElementById("modalProgressBar");
+    const playlistModal = document.getElementById("playlistModal");
+    const upcomingTracksList = document.getElementById("upcomingTracksList");
+
+    function syncPlayIcons() {
+      const iconName = audio.paused ? "play" : "pause";
+      playPauseBtn.innerHTML = `<i data-lucide="${iconName}" style="width:15px;height:15px;"></i>`;
+      modalPlayPauseBtn.innerHTML = `<i data-lucide="${iconName}" style="width:15px;height:15px;"></i>`;
+      lucide.createIcons();
+    }
+
+    function renderPlaylistModal() {
+      const current = playlist[currentTrackIndex];
+      if (!current) return;
+
+      document.getElementById("playlistCountText").textContent = `${playlist.length} bài hát`;
+      document.getElementById("modalSongTitle").textContent = current.title;
+      document.getElementById("modalSongArtist").textContent = current.artist;
+      document.getElementById("modalCover").src = current.cover;
+
+      const upcoming = playlist
+        .map((track, idx) => ({ ...track, idx }))
+        .filter(item => item.idx !== currentTrackIndex);
+
+      document.getElementById("nextCountBadge").textContent = upcoming.length;
+      upcomingTracksList.innerHTML = "";
+
+      upcoming.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "track-item";
+        row.innerHTML = `
+          <div class="card-left">
+            <img class="track-cover" src="${item.cover}" alt="${item.title}">
+            <div style="min-width:0;">
+              <div class="card-title">${item.title}</div>
+              <div class="card-sub">${item.artist}</div>
+            </div>
+          </div>
+          <i data-lucide="play" style="width:16px;height:16px;color:var(--text-muted);flex-shrink:0;"></i>
+        `;
+        row.addEventListener("click", () => {
+          loadTrack(item.idx, true);
+        });
+        upcomingTracksList.appendChild(row);
+      });
+
+      lucide.createIcons();
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      if (!playlist.length) return;
+      currentTrackIndex = (index + playlist.length) % playlist.length;
+      const track = playlist[currentTrackIndex];
+
+      document.getElementById("songTitle").textContent = track.title;
+      document.getElementById("songArtist").textContent = track.artist;
+      audio.src = track.audioUrl;
+      progressFill.style.width = "0%";
+      modalProgressFill.style.width = "0%";
+
+      renderPlaylistModal();
+
+      if (autoPlay) {
+        audio.play().catch(() => { }).finally(syncPlayIcons);
+      } else {
+        syncPlayIcons();
+      }
+    }
+
+    function togglePlay() {
+      if (!audio.src) return;
+      if (audio.paused) {
+        audio.play().catch(() => { }).finally(syncPlayIcons);
+      } else {
+        audio.pause();
+        syncPlayIcons();
+      }
+    }
+
+    playPauseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
+    modalPlayPauseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
+    document.getElementById("musicPlayerCard").addEventListener("click", () => {
+      renderPlaylistModal();
+      playlistModal.classList.add("open");
+      playlistModal.setAttribute("aria-hidden", "false");
+    });
+
+    document.getElementById("closePlaylistBtn").addEventListener("click", () => {
+      playlistModal.classList.remove("open");
+      playlistModal.setAttribute("aria-hidden", "true");
+    });
+
+    playlistModal.addEventListener("click", () => {
+      playlistModal.classList.remove("open");
+      playlistModal.setAttribute("aria-hidden", "true");
+    });
+
+    muteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      audio.muted = !audio.muted;
+      muteBtn.innerHTML = `<i data-lucide="${audio.muted ? 'volume-x' : 'volume-2'}" style="width:15px;height:15px;"></i>`;
+      lucide.createIcons();
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.duration) {
+        const pct = `${(audio.currentTime / audio.duration) * 100}%`;
+        progressFill.style.width = pct;
+        modalProgressFill.style.width = pct;
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      loadTrack(currentTrackIndex + 1, true);
+    });
+
+    function seekAudio(e, barEl) {
+      e.stopPropagation();
+      const rect = barEl.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+    }
+
+    progressBar.addEventListener("click", (e) => seekAudio(e, progressBar));
+    modalProgressBar.addEventListener("click", (e) => seekAudio(e, modalProgressBar));
+
+    loadTrack(0, false);
+    /* Xử lý màn hình chào & tự động phát nhạc*/
+    const enterScreen = document.getElementById("enterScreen");
+    enterScreen.addEventListener("click", () => {
+      enterScreen.classList.add("hidden");
+      if (audio.src) {
+        audio.play().then(() => syncPlayIcons()).catch(() => { });
+      }
+    });
+
+    // Tuyết rơi
+    let snowActive = BIO_CONFIG.snowEnabled;
+    const snowCanvas = document.getElementById("snowCanvas");
+    snowCanvas.style.display = snowActive ? "block" : "none";
+
+    document.getElementById("snowToggleBtn").addEventListener("click", () => {
+      snowActive = !snowActive;
+      snowCanvas.style.display = snowActive ? "block" : "none";
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(window.location.href);
+      alert("Đã sao chép liên kết trang Bio!");
+    });
+
+    const ctx = snowCanvas.getContext("2d");
+    let flakes = [];
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      const count = Math.min(85, Math.floor(window.innerWidth / 12));
+      flakes = Array.from({ length: Math.max(35, count) }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.5 + Math.random() * 3,
+        speedY: 0.8 + Math.random() * 1.6,
+        drift: -0.5 + Math.random() * 1.0,
+        alpha: 0.45 + Math.random() * 0.5
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (snowActive) {
+        flakes.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift + Math.sin(f.y * 0.02) * 0.25;
+
+          if (f.y > snowCanvas.height + 8) {
+            f.y = -8;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width + 8) f.x = -8;
+          if (f.x < -8) f.x = snowCanvas.width + 8;
+        });
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener("resize", initSnow);
+    initSnow();
+    drawSnow();
+
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
